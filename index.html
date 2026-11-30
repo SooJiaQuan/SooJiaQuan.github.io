@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Academic E-Portfolio</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">U</div>
+            <div>
+                <h2>MY PORTFOLIO</h2>
+                <small>ACADEMIC PROFILE</small>
+            </div>
+        </div>
+
+        <div class="profile-mini">
+            <img src="assets/profile.jpg" alt="Profile picture"
+                 onerror="this.style.display='none'">
+            <div>
+                <strong>Your Name</strong>
+                <small>University Student</small>
+            </div>
+        </div>
+
+        <p class="nav-heading">MAIN MENU</p>
+
+        <nav>
+            <a href="#home" class="nav-link active">⌂ Dashboard</a>
+            <a href="#about" class="nav-link">♙ About Me</a>
+            <a href="#course" class="nav-link">▤ My Course</a>
+            <a href="#classes" class="nav-link">▦ My Classes</a>
+            <a href="#assignments" class="nav-link">▣ Assignments</a>
+            <a href="#achievements" class="nav-link">★ Achievements</a>
+            <a href="#portfolio" class="nav-link">◈ E-Portfolio</a>
+            <a href="#contact" class="nav-link">✉ Contact</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>ACADEMIC SESSION</p>
+            <strong>2026 / 2027</strong>
+            <small>Personal Learning Space</small>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="university-label">UNIVERSITY STUDENT PORTAL</span>
+                <h3>Academic Dashboard</h3>
+            </div>
+
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+            <div class="topbar-right">
+                <span>My E-Portfolio</span>
+                <div class="top-avatar">S</div>
+            </div>
+        </header>
+
+
+        <!-- HOME -->
+        <section id="home" class="section">
+
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="hero-tag">WELCOME TO MY ACADEMIC SPACE</span>
+                    <h1>Hello, I'm <span>Your Name.</span></h1>
+                    <p>
+                        Welcome to my personal academic e-portfolio.
+                        Explore my educational journey, coursework,
+                        assignments, achievements and learning experiences.
+                    </p>
+                    <a href="#about" class="primary-btn">Discover More →</a>
+                </div>
+
+                <div class="hero-decoration">UTM</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">OVERVIEW</span>
+                    <h2>My Academic Overview</h2>
+                    <p>A quick look at my academic journey.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-icon">▤</span>
+                    <h2>01</h2>
+                    <p>My Programme</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">▦</span>
+                    <h2>06</h2>
+                    <p>My Courses</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">▣</span>
+                    <h2>08</h2>
+                    <p>Assignments</p>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-icon">★</span>
+                    <h2>03</h2>
+                    <p>Achievements</p>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>About My Journey</h3>
+                        <a href="#about">View Profile →</a>
+                    </div>
+                    <p>
+                        I am currently pursuing my studies in
+                        [Your Programme Name]. This website documents
+                        my academic progress, skills, projects and
+                        experiences throughout my university journey.
+                    </p>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Quick Links</h3>
+                    </div>
+                    <div class="quick-links">
+                        <a href="#assignments">📁 View Assignments</a>
+                        <a href="#achievements">🏆 My Achievements</a>
+                        <a href="#classes">📚 My Classes</a>
+                        <a href="#portfolio">💡 My Projects</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ABOUT ME -->
+        <section id="about" class="section">
+            <div class="section-heading">
+                <span class="eyebrow">PERSONAL PROFILE</span>
+                <h2>About Me</h2>
+                <p>Get to know more about me and my academic background.</p>
+            </div>
+
+            <div class="panel about-panel">
+                <img src="assets/profile.jpg" alt="My portrait"
+                     class="about-photo"
+                     onerror="this.style.display='none'">
+
+                <div>
+                    <h2>Your Full Name</h2>
+                    <p class="muted">Student | University Student</p>
+                    <p>
+                        Write your personal introduction here.
+                        Share your interests, educational background,
+                        ambitions and career goals.
+                    </p>
+
+                    <div class="info-list">
+                        <p><strong>Student ID:</strong> Your Student ID</p>
+                        <p><strong>Programme:</strong> Your Programme</p>
+                        <p><strong>Faculty:</strong> Your Faculty</p>
+                        <p><strong>Year:</strong> Year of Study</p>
+                        <p><strong>Email:</strong> your@email.com</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- COURSE -->
+        <section id="course" class="section">
+            <div class="section-heading">
+                <span class="eyebrow">ACADEMIC INFORMATION</span>
+                <h2>My Course</h2>
+                <p>Information about my programme and academic studies.</p>
+            </div>
+
+            <div class="panel course-banner">
+                <span class="eyebrow">CURRENT PROGRAMME</span>
+                <h2>[Your Degree / Diploma Programme]</h2>
+                <p>[Faculty Name] | [University Name]</p>
+                <p>Academic Session: 2026 / 2027</p>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel">
+                    <h3>Programme Overview</h3>
+                    <p>
+                        Insert a description of your course,
+                        programme objectives and what you are learning.
+                    </p>
+                </div>
+
+                <div class="panel">
+                    <h3>Learning Objectives</h3>
+                    <ul>
+                        <li>Develop academic knowledge.</li>
+                        <li>Improve technical skills.</li>
+                        <li>Enhance teamwork and communication.</li>
+                        <li>Apply theoretical knowledge in practice.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CLASSES -->
+        <section id="classes" class="section">
+            <div class="section-heading">
+                <span class="eyebrow">LEARNING MANAGEMENT</span>
+                <h2>My Classes</h2>
+                <p>My subjects, modules and course materials.</p>
+            </div>
+
+            <div id="class-container" class="cards-grid"></div>
+        </section>
+
+
+        <!-- ASSIGNMENTS -->
+        <section id="assignments" class="section">
+            <div class="section-heading">
+                <span class="eyebrow">ACADEMIC WORK</span>
+                <h2>My Assignments</h2>
+                <p>A collection of my coursework and completed assignments.</p>
+            </div>
+
+            <div class="filter-bar">
+                <button class="filter-btn active"
+                        onclick="filterAssignments('All', this)">All</button>
+                <button class="filter-btn"
+                        onclick="filterAssignments('Individual', this)">Individual</button>
+                <button class="filter-btn"
+                        onclick="filterAssignments('Group', this)">Group</button>
+            </div>
+
+            <div id="assignment-container" class="cards-grid"></div>
+        </section>
+
+
+        <!-- ACHIEVEMENTS -->
+        <section id="achievements" class="section">
+            <div class="section-heading">
+                <span class="eyebrow">RECOGNITION & MILESTONES</span>
+                <h2>My Achievements</h2>
+                <p>Certificates, awards and accomplishments.</p>
+            </div>
+
+            <div id="achievement-container" class="cards-grid"></div>
+        </section>
+
+
+        <!-- E-PORTFOLIO -->
+        <section id="portfolio" class="section">
+            <div class="section-heading">
+                <span class="eyebrow">MY LEARNING JOURNEY</span>
+                <h2>E-Portfolio & Projects</h2>
+                <p>Showcasing my projects, reflections and experiences.</p>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel">
+                    <span class="project-icon">💻</span>
+                    <h3>Project Showcase</h3>
+                    <p>
+                        Insert your project descriptions, screenshots,
+                        demonstrations and links here.
+                    </p>
+                </div>
+
+                <div class="panel">
+                    <span class="project-icon">📝</span>
+                    <h3>Learning Reflections</h3>
+                    <p>
+                        Document what you have learned, challenges
+                        encountered and how you have improved.
+                    </p>
+                </div>
+
+                <div class="panel">
+                    <span class="project-icon">🎯</span>
+                    <h3>Personal Development</h3>
+                    <p>
+                        Track your academic goals, acquired skills
+                        and future development plans.
+                    </p>
+                </div>
+
+                <div class="panel">
+                    <span class="project-icon">📂</span>
+                    <h3>Additional Materials</h3>
+                    <p>
+                        Add presentations, reports, research materials
+                        and other academic documents.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CONTACT -->
+        <section id="contact" class="section">
+            <div class="section-heading">
+                <span class="eyebrow">GET IN TOUCH</span>
+                <h2>Contact Me</h2>
+                <p>Connect with me through the following platforms.</p>
+            </div>
+
+            <div class="panel contact-panel">
+                <h3>Let's Connect!</h3>
+                <p>Email: your@email.com</p>
+                <p>LinkedIn: <a href="#">My LinkedIn Profile</a></p>
+                <p>GitHub: <a href="#">My GitHub Profile</a></p>
+            </div>
+        </section>
+
+
+        <footer>
+            <p>© 2026 Your Name | Personal Academic E-Portfolio</p>
+            <small>Designed for educational and academic purposes.</small>
+        </footer>
+
+    </main>
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
