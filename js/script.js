@@ -1,9 +1,17 @@
 
 /* =================================
-   MY CLASSES
+   GENERAL SETTINGS
 ================================= */
 
+const PORTFOLIO_OWNER = "Soo Jia Quan";
+
+
+// =================================
+// MY CLASSES
+// =================================
+
 const classes = [
+
     {
         icon: "💻",
         title: "Introduction to Computing",
@@ -11,6 +19,7 @@ const classes = [
         description: "Introduction to computing concepts and fundamentals.",
         lecturer: "Lecturer Name"
     },
+
     {
         icon: "📊",
         title: "Mathematics",
@@ -18,6 +27,7 @@ const classes = [
         description: "Mathematical concepts and problem solving.",
         lecturer: "Lecturer Name"
     },
+
     {
         icon: "🌐",
         title: "Web Development",
@@ -25,6 +35,7 @@ const classes = [
         description: "Learning HTML, CSS and JavaScript.",
         lecturer: "Lecturer Name"
     },
+
     {
         icon: "📚",
         title: "Academic Communication",
@@ -32,14 +43,16 @@ const classes = [
         description: "Academic writing and communication skills.",
         lecturer: "Lecturer Name"
     }
+
 ];
 
 
-/* =================================
-   MY ASSIGNMENTS
-================================= */
+// =================================
+// MY ASSIGNMENTS
+// =================================
 
 const assignments = [
+
     {
         title: "Assignment 1: Introduction",
         subject: "Introduction to Computing",
@@ -48,6 +61,7 @@ const assignments = [
         file: "assets/assignments/assignment1.pdf",
         status: "Completed"
     },
+
     {
         title: "Assignment 2: Group Project",
         subject: "Web Development",
@@ -56,6 +70,7 @@ const assignments = [
         file: "assets/assignments/assignment2.pdf",
         status: "Completed"
     },
+
     {
         title: "Assignment 3: Research Report",
         subject: "Academic Communication",
@@ -64,14 +79,16 @@ const assignments = [
         file: "#",
         status: "In Progress"
     }
+
 ];
 
 
-/* =================================
-   MY ACHIEVEMENTS
-================================= */
+// =================================
+// MY ACHIEVEMENTS
+// =================================
 
 const achievements = [
+
     {
         icon: "🏆",
         title: "Academic Achievement",
@@ -79,6 +96,7 @@ const achievements = [
         date: "2026",
         file: "#"
     },
+
     {
         icon: "📜",
         title: "Certificate of Participation",
@@ -86,6 +104,7 @@ const achievements = [
         date: "2026",
         file: "#"
     },
+
     {
         icon: "⭐",
         title: "Personal Milestone",
@@ -93,134 +112,545 @@ const achievements = [
         date: "2026",
         file: "#"
     }
+
 ];
 
 
-/* =================================
-   DISPLAY CLASSES
-================================= */
+// =================================
+// DOCUMENT LIBRARY
+// =================================
 
-function displayClasses() {
-    const container = document.getElementById("class-container");
+/*
+    DOCUMENT CATEGORIES:
 
-    container.innerHTML = classes.map(item => `
-        <div class="item-card">
-            <span class="item-icon">${item.icon}</span>
-            <span class="card-tag">${item.code}</span>
-            <h3>${item.title}</h3>
-            <p>${item.description}</p>
-            <p><strong>Lecturer:</strong> ${item.lecturer}</p>
-        </div>
-    `).join("");
+    1. Assignments
+    2. Reports
+    3. Presentations
+    4. Certificates
+    5. Others
+
+    HOW TO ADD DOCUMENTS:
+
+    Add the PDF to its appropriate folder.
+
+    Then add a new object to this array.
+
+    Example:
+
+    {
+        icon: "📄",
+        title: "Database Assignment",
+        category: "Assignments",
+        description: "Database coursework.",
+        file: "assets/documents/assignments/database.pdf"
+    }
+*/
+
+const documents = [
+
+    {
+        icon: "📄",
+        title: "Sample Academic Report",
+        category: "Reports",
+        description: "Placeholder for academic reports and research papers.",
+        file: "assets/documents/reports/report1.pdf"
+    },
+
+    {
+        icon: "📊",
+        title: "Sample Presentation",
+        category: "Presentations",
+        description: "Placeholder for presentation slides.",
+        file: "assets/documents/presentations/presentation1.pdf"
+    },
+
+    {
+        icon: "📜",
+        title: "Sample Certificate",
+        category: "Certificates",
+        description: "Placeholder for certificates and achievements.",
+        file: "assets/documents/certificates/certificate1.pdf"
+    },
+
+    {
+        icon: "📝",
+        title: "Sample Assignment",
+        category: "Assignments",
+        description: "Placeholder for additional coursework.",
+        file: "assets/documents/assignments/assignment1.pdf"
+    }
+
+];
+
+
+// =================================
+// RESUME CONFIGURATION
+// =================================
+
+/*
+    To update your resume:
+
+    Replace the PDF inside:
+
+    assets/resume/resume.pdf
+
+    Keep the filename unchanged.
+
+    No JavaScript changes are required.
+*/
+
+const resume = {
+
+    title: "Soo Jia Quan - Resume",
+
+    file: "assets/resume/resume.pdf"
+
+};
+
+
+// =================================
+// HELPER FUNCTIONS
+// =================================
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, character => {
+
+        const entities = {
+
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+
+        };
+
+        return entities[character];
+
+    });
+
 }
 
 
-/* =================================
-   DISPLAY ASSIGNMENTS
-================================= */
+// =================================
+// DOCUMENT LINK GENERATOR
+// =================================
+
+function createDocumentLink(file, label) {
+
+    if (!file || file === "#") {
+
+        return `
+            <span class="document-status">
+                Document not uploaded yet
+            </span>
+        `;
+
+    }
+
+    return `
+        <a class="card-link"
+           href="${escapeHTML(file)}"
+           target="_blank"
+           rel="noopener">
+
+            ${escapeHTML(label)} →
+
+        </a>
+    `;
+
+}
+
+
+// =================================
+// DISPLAY CLASSES
+// =================================
+
+function displayClasses() {
+
+    const container = document.getElementById("class-container");
+
+    if (!container) return;
+
+    container.innerHTML = classes.map(item => `
+
+        <div class="item-card">
+
+            <span class="item-icon">
+                ${escapeHTML(item.icon)}
+            </span>
+
+            <span class="card-tag">
+                ${escapeHTML(item.code)}
+            </span>
+
+            <h3>${escapeHTML(item.title)}</h3>
+
+            <p>${escapeHTML(item.description)}</p>
+
+            <p>
+                <strong>Lecturer:</strong>
+                ${escapeHTML(item.lecturer)}
+            </p>
+
+        </div>
+
+    `).join("");
+
+}
+
+
+// =================================
+// DISPLAY ASSIGNMENTS
+// =================================
 
 function displayAssignments(filter = "All") {
+
     const container = document.getElementById("assignment-container");
+
+    if (!container) return;
 
     const filtered = filter === "All"
         ? assignments
         : assignments.filter(item => item.type === filter);
 
     if (filtered.length === 0) {
-        container.innerHTML = "<p>No assignments found.</p>";
+
+        container.innerHTML = `
+            <div class="document-empty">
+                No assignments found.
+            </div>
+        `;
+
         return;
+
     }
 
     container.innerHTML = filtered.map(item => `
+
         <div class="item-card">
+
             <span class="item-icon">📄</span>
-            <span class="card-tag">${item.type}</span>
-            <h3>${item.title}</h3>
-            <p>${item.subject}</p>
-            <p>${item.description}</p>
-            <p><strong>Status:</strong> ${item.status}</p>
-            <a class="card-link"
-               href="${item.file}"
-               target="_blank">
-               View Assignment →
-            </a>
+
+            <span class="card-tag">
+                ${escapeHTML(item.type)}
+            </span>
+
+            <h3>${escapeHTML(item.title)}</h3>
+
+            <p>${escapeHTML(item.subject)}</p>
+
+            <p>${escapeHTML(item.description)}</p>
+
+            <p>
+                <strong>Status:</strong>
+                ${escapeHTML(item.status)}
+            </p>
+
+            ${createDocumentLink(item.file, "View Assignment")}
+
         </div>
+
     `).join("");
+
 }
 
 
-/* =================================
-   ASSIGNMENT FILTER
-================================= */
+// =================================
+// ASSIGNMENT FILTER
+// =================================
 
 function filterAssignments(type, button) {
+
     displayAssignments(type);
 
-    document.querySelectorAll(".filter-btn").forEach(btn => {
+    const filterBar = document.querySelector(
+        "#assignments .filter-bar"
+    );
+
+    if (!filterBar) return;
+
+    filterBar.querySelectorAll(".filter-btn").forEach(btn => {
+
         btn.classList.remove("active");
+
     });
 
-    button.classList.add("active");
+    if (button) {
+
+        button.classList.add("active");
+
+    }
+
 }
 
 
-/* =================================
-   DISPLAY ACHIEVEMENTS
-================================= */
+// =================================
+// DISPLAY ACHIEVEMENTS
+// =================================
 
 function displayAchievements() {
+
     const container = document.getElementById("achievement-container");
 
+    if (!container) return;
+
     container.innerHTML = achievements.map(item => `
+
         <div class="item-card">
-            <span class="item-icon">${item.icon}</span>
-            <h3>${item.title}</h3>
-            <p>${item.description}</p>
-            <span class="card-tag">${item.date}</span>
-            <br>
-            <a class="card-link"
-               href="${item.file}"
-               target="_blank">
-               View Certificate →
-            </a>
+
+            <span class="item-icon">
+                ${escapeHTML(item.icon)}
+            </span>
+
+            <h3>${escapeHTML(item.title)}</h3>
+
+            <p>${escapeHTML(item.description)}</p>
+
+            <span class="card-tag">
+                ${escapeHTML(item.date)}
+            </span>
+
+            ${createDocumentLink(item.file, "View Certificate")}
+
         </div>
+
     `).join("");
+
 }
 
 
-/* =================================
-   MOBILE SIDEBAR
-================================= */
+// =================================
+// DISPLAY DOCUMENT LIBRARY
+// =================================
+
+function displayDocuments(category = "All") {
+
+    const container = document.getElementById("document-container");
+
+    if (!container) return;
+
+    const filteredDocuments = category === "All"
+
+        ? documents
+
+        : documents.filter(item => item.category === category);
+
+
+    if (filteredDocuments.length === 0) {
+
+        container.innerHTML = `
+
+            <div class="document-empty">
+
+                <span class="item-icon">📂</span>
+
+                <p>No documents available in this category yet.</p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML = filteredDocuments.map(item => `
+
+        <div class="item-card">
+
+            <span class="item-icon">
+                ${escapeHTML(item.icon || "📁")}
+            </span>
+
+            <span class="card-tag">
+                ${escapeHTML(item.category)}
+            </span>
+
+            <h3>${escapeHTML(item.title)}</h3>
+
+            <p>${escapeHTML(item.description)}</p>
+
+            ${createDocumentLink(item.file, "View Document")}
+
+        </div>
+
+    `).join("");
+
+}
+
+
+// =================================
+// DOCUMENT FILTER
+// =================================
+
+function filterDocuments(category, button) {
+
+    displayDocuments(category);
+
+    const filterBar = document.getElementById("document-filters");
+
+    if (!filterBar) return;
+
+    filterBar.querySelectorAll(".filter-btn").forEach(btn => {
+
+        btn.classList.remove("active");
+
+    });
+
+    if (button) {
+
+        button.classList.add("active");
+
+    }
+
+}
+
+
+// =================================
+// RESUME MANAGEMENT
+// =================================
+
+function displayResume() {
+
+    const viewButton = document.getElementById("resume-view");
+
+    const downloadButton = document.getElementById("resume-download");
+
+    if (viewButton) {
+
+        viewButton.href = resume.file;
+
+    }
+
+    if (downloadButton) {
+
+        downloadButton.href = resume.file;
+
+        downloadButton.download = "Soo-Jia-Quan-Resume.pdf";
+
+    }
+
+}
+
+
+// =================================
+// DASHBOARD STATISTICS
+// =================================
+
+function updateStatistics() {
+
+    const classCount = document.getElementById("class-count");
+
+    const assignmentCount = document.getElementById("assignment-count");
+
+    const achievementCount = document.getElementById("achievement-count");
+
+
+    if (classCount) {
+
+        classCount.textContent = String(classes.length).padStart(2, "0");
+
+    }
+
+    if (assignmentCount) {
+
+        assignmentCount.textContent = String(assignments.length).padStart(2, "0");
+
+    }
+
+    if (achievementCount) {
+
+        achievementCount.textContent = String(achievements.length).padStart(2, "0");
+
+    }
+
+}
+
+
+// =================================
+// MOBILE SIDEBAR
+// =================================
 
 function toggleMenu() {
-    document.querySelector(".sidebar").classList.toggle("show");
+
+    const sidebar = document.querySelector(".sidebar");
+
+    if (!sidebar) return;
+
+    sidebar.classList.toggle("show");
+
 }
 
 
-/* =================================
-   NAVIGATION HIGHLIGHT
-================================= */
+// =================================
+// CLOSE MOBILE SIDEBAR
+// =================================
 
-document.querySelectorAll(".nav-link").forEach(link => {
-    link.addEventListener("click", function() {
+function closeMobileMenu() {
 
-        document.querySelectorAll(".nav-link").forEach(item => {
-            item.classList.remove("active");
+    const sidebar = document.querySelector(".sidebar");
+
+    if (!sidebar) return;
+
+    if (window.innerWidth <= 700) {
+
+        sidebar.classList.remove("show");
+
+    }
+
+}
+
+
+// =================================
+// NAVIGATION HIGHLIGHT
+// =================================
+
+function initializeNavigation() {
+
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    navLinks.forEach(link => {
+
+        link.addEventListener("click", function() {
+
+            navLinks.forEach(item => {
+
+                item.classList.remove("active");
+
+            });
+
+            this.classList.add("active");
+
+            closeMobileMenu();
+
         });
 
-        this.classList.add("active");
-
-        if (window.innerWidth <= 700) {
-            document.querySelector(".sidebar").classList.remove("show");
-        }
     });
+
+}
+
+
+// =================================
+// INITIALISE WEBSITE
+// =================================
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    displayClasses();
+
+    displayAssignments();
+
+    displayAchievements();
+
+    displayDocuments();
+
+    displayResume();
+
+    updateStatistics();
+
+    initializeNavigation();
+
 });
-
-
-/* =================================
-   INITIALISE WEBSITE
-================================= */
-
-displayClasses();
-displayAssignments();
-displayAchievements();
